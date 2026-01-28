@@ -2,7 +2,7 @@
 @extends('template')
 
 @section('content')
-    <button class="btn btn-success">Ajouter</button>
+    <a class="btn btn-success" href="{{route('addTypeAssurance')}}">Ajouter</a>
 <table class="table table-striped mt-5">
     <tr>
         <td>Id</td>
@@ -10,18 +10,24 @@
         <td>Action(s)</td>
 
     </tr>
-    @foreach($types as $t)
+    @foreach($typeAssur as $t)
 
         <tr>
             <td>{{$t->id}}</td>
             <td>{{$t->libelle}}</td>
 
             <td>
-                <button class="btn btn-danger">Supprimer </button>
-                <button class="btn btn-primary">Modifier  </button>
+                <form action="{{route('deleteTypeAssurance',[$t->id])}}", method="POST">
+                    @csrf
+                    @method('delete')
+                    <button class="btn btn-danger">Supprimer </button>
+                </form>
+
+                <a class="btn btn-primary" href="{{route('editTypeAssurance', [$t->id])}}">Modifier  </a>
             </td>
         </tr>
 
     @endforeach
 </table>
+    {{$typeAssur->links()}}
 @endsection

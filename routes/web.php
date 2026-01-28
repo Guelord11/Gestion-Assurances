@@ -52,5 +52,10 @@ Route::get('/editAssurance/{id}',[\App\Http\Controllers\AssuranceController::cla
 Route::put('/updateAssurance',[\App\Http\Controllers\AssuranceController::class,'update'])->name('updateAssurance');
 
 Route::get("/type-assurance",[\App\Http\Controllers\TypeAssuranceController::class,'index'])->name('type-assurance');
+Route::get("/addTypeAssurance", [\App\Http\Controllers\TypeAssuranceController::class,'create'])->name('addTypeAssurance');
+Route::post("/storeTypeAssurance", [\App\Http\Controllers\TypeAssuranceController::class,'store'])->name('storeTypeAssurance');
+Route::get('/editTypeAssurance/{id}',[\App\Http\Controllers\TypeAssuranceController::class,'edit'])->name('editTypeAssurance');
+Route::put('/updateTypeAssurance', [\App\Http\Controllers\TypeAssuranceController::class,'update'])->name('updateTypeAssurance');
+Route::delete('/deleteTypeAssurance/{id}',[\App\Http\Controllers\TypeAssuranceController::class,'destroy'])->name('deleteTypeAssurance');
 
 //Route::resource('type-assurance',\App\Http\Controllers\TypeAssuranceController::class);

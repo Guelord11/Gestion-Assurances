@@ -14,8 +14,8 @@ class TypeAssuranceController extends Controller
      */
     public function index()
     {
-        $types = TypeAssurance::all(); //model
-        return view('type.typeassurance',['types'=>$types]);
+        $typeAssurances = TypeAssurance::orderBy('id','desc')->paginate(5); //model
+        return view('type.typeassurance',['typeAssur'=>$typeAssurances]);
 
     }
 
@@ -26,7 +26,8 @@ class TypeAssuranceController extends Controller
      */
     public function create()
     {
-        //
+        $typeAssurance = new TypeAssurance();
+        return view('type.formTypeAssurance',['typeAssurance'=>$typeAssurance]);
     }
 
     /**
@@ -37,7 +38,10 @@ class TypeAssuranceController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $typeAssurance = new TypeAssurance();
+        $typeAssurance -> libelle = $request['libelle'];
+        $typeAssurance -> save();
+        return redirect('/type-assurance');
     }
 
     /**
@@ -48,7 +52,7 @@ class TypeAssuranceController extends Controller
      */
     public function show($id)
     {
-        //
+        return typeAssurance :: find($id);
     }
 
     /**
@@ -59,7 +63,8 @@ class TypeAssuranceController extends Controller
      */
     public function edit($id)
     {
-        //
+        $typeAssurance = $this->show($id);
+        return view('type.formTypeAssurance',['typeAssurance'=>$typeAssurance]);
     }
 
     /**
@@ -69,9 +74,12 @@ class TypeAssuranceController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request)
     {
-        //
+        $typeAssurance = $this->show($request['id']);
+        $typeAssurance -> libelle = $request['libelle'];
+        $typeAssurance -> save();
+        return redirect('/type-assurance');
     }
 
     /**
@@ -82,6 +90,8 @@ class TypeAssuranceController extends Controller
      */
     public function destroy($id)
     {
-        //
+        $typeAssurance = $this->show($id);
+        $typeAssurance -> delete();
+        return redirect('/type-assurance');
     }
 }
